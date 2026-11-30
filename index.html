@@ -148,6 +148,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="uk">UK</button>
       <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="en">EN</button>
     </div>
     <button type="button" class="ghost" id="btnPrint" data-i18n="print"></button>
     <button type="button" class="primary" id="btnPdf" data-i18n="pdf"></button>
@@ -345,7 +346,18 @@ tipT:"Damit die Schrift beim Drucken nicht zu klein wird. ",tipB:"Im Druckdialog
 fFont:"Schrift",fSize:"Schriftgröße in pt",fPn:"Seitenzahlen",pn0:"Keine",pn1:"Ab Seite 1",pn2:"Ab Seite 2",fMarks:"Falz- und Lochmarke",fRueck:"Rücksendezeile über der Anschrift",fOff:"Druckversatz in mm (rechts / unten)",
 test:"Testdruck",hTest:"Druckt den Fensterrahmen auf ein leeres Blatt. Mit dem Umschlag abgleichen und den Versatz anpassen.",io:"Export und Import",local:"Die Daten bleiben nur in diesem Browser.",
 ioH:"Text kopieren oder Datei laden. Zum Importieren Text einfügen oder Datei wählen und „Importieren“ drücken.",copy:"Kopieren",dl:"Datei laden",imp:"Importieren",close:"Schließen",copied:"Kopiert",imported:"Importierte Briefe: ",bad:"Die Daten konnten nicht gelesen werden.",
-framed:"In diesem Fenster ist Drucken nicht möglich. „PDF herunterladen“ wählen und die Datei drucken, oder die Seitendatei in Chrome/Firefox öffnen.",untitled:"Ohne Titel",pages:"Seiten: ",newName:"Neuer Brief"}
+framed:"In diesem Fenster ist Drucken nicht möglich. „PDF herunterladen“ wählen und die Datei drucken, oder die Seitendatei in Chrome/Firefox öffnen.",untitled:"Ohne Titel",pages:"Seiten: ",newName:"Neuer Brief"},
+en:{aPick:"Choose a ready-made salutation …",h_an:"The comma at the end is added automatically. The first word of the text after the salutation is lowercased (except Sie, Ihr …). Can be turned off in the print settings.",sSize:"Signature size",sX:"Left — right",sY:"Up — down",sReset:"Reset size and position",lowLbl:"Start the text after the salutation in lowercase",gPick:"Choose a ready-made phrase …",gHint:"Pick a phrase from the list or write your own in the field below.",sec_abs:"Sender",sec_emp:"Recipient",sec_vm:"Note on the envelope",sec_dat:"Date",sec_bet:"Subject line",sec_an:"Salutation",sec_txt:"Letter text",sec_gr:"Complimentary close",sec_sig:"Signature",sec_anl:"Enclosures",sec_name:"Name under the signature",sScanH:"A photo or scan of your signature on white paper. The white background is removed automatically.",sPick:"Upload from device",sub:"Letter per DIN 5008",edit:"Letter",prev:"Preview",print:"Print",pdf:"Download PDF",pdfBusy:"Preparing PDF …",pdfOk:"PDF saved",pdfFail:"Could not save the PDF. Try again or open the page file in Chrome/Firefox.",letters:"My letters",new:"New",dup:"Copy",del:"Delete",delSure:"Really delete?",yes:"Yes",no:"No",
+h_abs:"Your details. They appear in the line above the address and in the block on the right.",h_emp:"The recipient's address in separate fields. Empty fields are skipped.",
+h_vm:"Optional, e.g. “Einschreiben” or “Persönlich”.",h_dat:"Place and date. Today's date is set by default.",h_bet:"Short and to the point. There is no need to write the word “Betreff”.",
+h_txt:"A blank line starts a new paragraph. **bold**, *italic*. A line with three hyphens --- starts a new page.",
+h_sig:"Draw your signature with a finger or mouse, type it, or upload a scan.",sDraw:"Draw",sType:"Type",sScan:"From device",sClr:"Remove signature",sPh:"Name for the signature",sNamePh:"If empty, the sender's name is used",
+h_anl:"Optional: one enclosure per line.",setT:"Print settings",
+tipT:"So the text doesn't come out too small when printing. ",tipB:"In the print dialog choose A4 paper, scale 100% (“Actual size”), margins “None”, and turn headers and footers off. “Fit to page” shrinks the letter.",
+fFont:"Font",fSize:"Font size, pt",fPn:"Page numbers",pn0:"No numbers",pn1:"From the first page",pn2:"From the second page",fMarks:"Fold and punch marks",fRueck:"Return-address line above the address",fOff:"Print offset, mm (right / down)",
+test:"Test print",hTest:"Prints the envelope window frame on a blank sheet. Hold it against the envelope and adjust the offset.",io:"Export and import",local:"Data is stored only in this browser.",
+ioH:"Copy the text or download the file. To import, paste the text here or choose a file and press “Import”.",copy:"Copy",dl:"Download file",imp:"Import",close:"Close",copied:"Copied",imported:"Letters imported: ",bad:"Could not read the data.",
+framed:"Printing is not available from this window. Press “Download PDF” and print the file, or open the page file in Chrome or Firefox.",untitled:"Untitled",pages:"Pages: ",newName:"New letter"}
 };
 
 var GR=["Mit freundlichen Grüßen","Freundliche Grüße","Viele Grüße","Beste Grüße","Mit besten Grüßen","Vielen Dank und freundliche Grüße","Mit freundlichen Grüßen und vielen Dank im Voraus","Hochachtungsvoll"];
@@ -579,7 +591,7 @@ function fillFields(){
 }
 function applyLang(){
   var d=T[S.set.lang]||T.ru;
-  document.documentElement.lang=S.set.lang==="uk"?"uk":S.set.lang==="de"?"de":"ru";
+  document.documentElement.lang={uk:"uk",de:"de",en:"en"}[S.set.lang]||"ru";
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=d[el.dataset.i18n]||""});
   document.querySelectorAll("[data-ph]").forEach(function(el){el.placeholder=d[el.dataset.ph]||""});
   document.querySelectorAll("#langSeg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===S.set.lang?"true":"false")});

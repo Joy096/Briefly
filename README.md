@@ -4,7 +4,7 @@
 
 # ✉️ Briefly
 
-**DIN 5008 · RU · UK · DE**
+**DIN 5008 · RU · UK · DE · EN**
 
 ![DIN 5008](https://img.shields.io/badge/DIN-5008-0b6b5f?style=for-the-badge)
 ![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-2f81f7?style=for-the-badge&logo=github&logoColor=white)
@@ -12,7 +12,7 @@
 
 ### 🌐 [briefly-de.duckdns.org](https://briefly-de.duckdns.org/)
 
-[Русский](#русский) | [Українська](#українська) | [Deutsch](#deutsch)
+[Русский](#русский) | [Українська](#українська) | [Deutsch](#deutsch) | [English](#english)
 
 </div>
 
@@ -29,7 +29,7 @@
 ### ✨ Что умеет
 
 *   📄 **Правильный лист A4 по DIN 5008 (форма B):** окно конверта 85 × 45 мм, метки сгиба и перфорации, поля и отступы по стандарту.
-*   🌍 **Три языка интерфейса:** русский, украинский, немецкий. Названия разделов письма всегда на немецком (Absender, Empfänger, Betreff, Anrede и т. д.), а под ними серым стоит перевод.
+*   🌍 **Четыре языка интерфейса:** русский, украинский, немецкий, английский. Названия разделов письма всегда на немецком (Absender, Empfänger, Betreff, Anrede и т. д.), а под ними серым стоит перевод.
 *   📮 **Поля для отправителя и получателя:** имя, дополнение, улица, индекс и город, страна. Пометка на конверте (например, Einschreiben).
 *   💬 **Готовые обращения и Grußformel:** выбираешь из списка или пишешь свои. Запятая после обращения ставится сама, а первое слово текста становится строчным.
 *   ✍️ **Подпись:** нарисовать, напечатать или загрузить с устройства. Белый фон скана убирается сам, размер и положение подписи двигаются ползунками.
@@ -40,7 +40,7 @@
 
 ### 📖 Как пользоваться
 
-1️⃣ Открой сайт и выбери язык (RU, UK или DE) в правом верхнем углу.  
+1️⃣ Открой сайт и выбери язык (RU, UK, DE или EN) в правом верхнем углу.  
 2️⃣ Заполни Absender и Empfänger, напиши Betreff и текст.  
 3️⃣ Выбери обращение и Grußformel, добавь подпись и при желании Anlagen.  
 4️⃣ Нажми «Скачать PDF» и распечатай файл, либо «Печать».  
@@ -71,7 +71,7 @@
 ### ✨ Що вміє
 
 *   📄 **Правильний аркуш A4 за DIN 5008 (форма B):** вікно конверта 85 × 45 мм, позначки згину й перфорації, поля та відступи за стандартом.
-*   🌍 **Три мови інтерфейсу:** російська, українська, німецька. Назви розділів листа завжди німецькою (Absender, Empfänger, Betreff, Anrede тощо), а під ними сірим стоїть переклад.
+*   🌍 **Чотири мови інтерфейсу:** російська, українська, німецька, англійська. Назви розділів листа завжди німецькою (Absender, Empfänger, Betreff, Anrede тощо), а під ними сірим стоїть переклад.
 *   📮 **Поля для відправника й одержувача:** ім’я, доповнення, вулиця, індекс і місто, країна. Позначка на конверті (наприклад, Einschreiben).
 *   💬 **Готові звернення та Grußformel:** обираєш зі списку або пишеш свої. Кома після звернення ставиться сама, а перше слово тексту стає з малої літери.
 *   ✍️ **Підпис:** намалювати, надрукувати або завантажити з пристрою. Білий фон скана прибирається сам, розмір і положення підпису рухаються повзунками.
@@ -82,7 +82,7 @@
 
 ### 📖 Як користуватися
 
-1️⃣ Відкрий сайт і обери мову (RU, UK або DE) у правому верхньому куті.  
+1️⃣ Відкрий сайт і обери мову (RU, UK, DE або EN) у правому верхньому куті.  
 2️⃣ Заповни Absender і Empfänger, напиши Betreff і текст.  
 3️⃣ Обери звернення та Grußformel, додай підпис і за потреби Anlagen.  
 4️⃣ Натисни «Завантажити PDF» і роздрукуй файл або натисни «Друк».  
@@ -113,7 +113,7 @@
 ### ✨ Funktionen
 
 *   📄 **Korrektes A4-Blatt nach DIN 5008 (Form B):** Fenster 85 × 45 mm, Falz- und Lochmarke, Ränder und Abstände nach Norm.
-*   🌍 **Drei Oberflächensprachen:** Russisch, Ukrainisch, Deutsch. Die Abschnittsnamen des Briefes bleiben immer deutsch (Absender, Empfänger, Betreff, Anrede usw.), darunter steht in Grau die Übersetzung.
+*   🌍 **Vier Oberflächensprachen:** Russisch, Ukrainisch, Deutsch, Englisch. Die Abschnittsnamen des Briefes bleiben immer deutsch (Absender, Empfänger, Betreff, Anrede usw.), darunter steht in Grau die Übersetzung.
 *   📮 **Felder für Absender und Empfänger:** Name, Zusatz, Straße, PLZ und Ort, Land. Vermerk auf dem Umschlag (z. B. Einschreiben).
 *   💬 **Fertige Anreden und Grußformeln:** aus der Liste wählen oder selbst schreiben. Das Komma nach der Anrede setzt die Seite automatisch, das erste Wort des Textes wird kleingeschrieben.
 *   ✍️ **Unterschrift:** zeichnen, tippen oder vom Gerät hochladen. Der weiße Hintergrund eines Scans wird automatisch entfernt, Größe und Position lassen sich mit Reglern anpassen.
@@ -124,7 +124,7 @@
 
 ### 📖 So geht’s
 
-1️⃣ Seite öffnen und oben rechts die Sprache wählen (RU, UK oder DE).  
+1️⃣ Seite öffnen und oben rechts die Sprache wählen (RU, UK, DE oder EN).  
 2️⃣ Absender und Empfänger ausfüllen, Betreff und Text schreiben.  
 3️⃣ Anrede und Grußformel wählen, Unterschrift und bei Bedarf Anlagen hinzufügen.  
 4️⃣ „PDF herunterladen“ klicken und die Datei ausdrucken, oder „Drucken“ wählen.  
@@ -144,18 +144,60 @@ Das Projekt besteht aus einer einzigen statischen Datei `index.html`: kein Build
 
 ---
 
-## 📁 Dateien · Файли · Dateien
+<a name="english"></a>
+
+## 🚀 English
+
+**A DIN 5008 letter in a couple of minutes. No sign-up, free, right in your browser.** 🎉
+
+👉 **[Open the site](https://briefly-de.duckdns.org/)**
+
+### ✨ Features
+
+*   📄 **A proper A4 sheet per DIN 5008 (form B):** 85 × 45 mm address window, fold and punch marks, margins and spacing per the standard.
+*   🌍 **Four interface languages:** Russian, Ukrainian, German, English. The section names of the letter always stay in German (Absender, Empfänger, Betreff, Anrede, etc.), with a gray translation underneath.
+*   📮 **Sender and recipient fields:** name, extra line, street, postcode and city, country. A note for the envelope (e.g. Einschreiben).
+*   💬 **Ready-made salutations and closing phrases (Grußformel):** pick from a list or write your own. The comma after the salutation is added for you, and the first word of the text becomes lowercase.
+*   ✍️ **Signature:** draw it, type it, or upload it from your device. The white background of a scan is removed automatically, and size and position are adjusted with sliders.
+*   📑 **Multiple pages:** a long letter is split across sheets, with page numbers. A line with `---` starts a new page.
+*   🔤 **Bold and italic:** `**bold**` and `*italic*`, plus B and I buttons.
+*   🖨️ **Print and PDF:** a "Download PDF" button and a print offset in X and Y.
+*   🗂️ **Several letters:** create new ones and make copies.
+
+### 📖 How to use it
+
+1️⃣ Open the site and pick a language (RU, UK, DE or EN) at the top right.  
+2️⃣ Fill in Absender and Empfänger, write the Betreff and the text.  
+3️⃣ Choose a salutation and Grußformel, add a signature and, if needed, Anlagen.  
+4️⃣ Click "Download PDF" and print the file, or use "Print".  
+5️⃣ Fold the sheet along the marks and put it in a window envelope. You need to stick the stamp on yourself. 📬  
+
+> [!TIP]
+> **So the text doesn't come out too small when printing.** In the print dialog choose A4 paper, scale 100% ("Actual size"), margins "None", and turn off headers and footers. "Fit to page" shrinks the letter.
+
+### 🔒 Privacy
+
+> [!NOTE]
+> All data is stored only in your browser. Letters, addresses and signatures are never sent anywhere and never reach a server. An internet connection is needed to load the page and fonts and (on click) to create the PDF.
+
+### 🧩 Project structure
+
+The project is a single static file, `index.html`: no build, no server, no dependencies in the repository. The site is served through GitHub Pages. Fonts come from Google Fonts, and html2canvas and jsPDF are loaded on demand for the PDF.
+
+---
+
+## 📁 Files · Файлы · Файли · Dateien
 
 | 📄 Datei | 💡 |
 | --- | --- |
-| `index.html` | весь сайт · увесь сайт · die ganze Website |
-| `CNAME` | домен GitHub Pages (не удалять · не видаляти · nicht löschen) |
-| `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest` | иконка сайта · іконка сайту · Website-Symbol |
-| `Note.md` | заметки о проекте для новых чатов |
+| `index.html` | весь сайт · увесь сайт · die ganze Website · the whole site |
+| `CNAME` | домен GitHub Pages (не удалять · не видаляти · nicht löschen · do not delete) |
+| `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest` | иконка сайта · іконка сайту · Website-Symbol · site icon |
+| `Note.md` | заметки о проекте для новых чатов · нотатки про проєкт для нових чатів · Projektnotizen für neue Chats · project notes for new chats |
 
 <div align="center">
 
-💚 Идея взята с brief-generator.de · Ідея з brief-generator.de · Idee von brief-generator.de
+💚 Идея взята с brief-generator.de · Ідея з brief-generator.de · Idee von brief-generator.de · Idea from brief-generator.de
 
 **Vitalii**
 
