@@ -16,6 +16,7 @@
   --lf:'Arimo','Arial','Liberation Sans',sans-serif; --fs:12pt;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--ui);color-scheme:light}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -150,11 +151,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
         <h3 data-i18n="letters"></h3>
         <div class="stack" style="margin-top:8px">
           <select id="letterSel" aria-label="Briefe"></select>
-          <div class="row">
+          <div class="row" id="letterBtns">
             <button type="button" class="ghost" id="bNew" data-i18n="new"></button>
             <button type="button" class="ghost" id="bDup" data-i18n="dup"></button>
             <button type="button" class="ghost danger" id="bDel" data-i18n="del"></button>
           </div>
+          <div class="row" id="delConfirm" hidden style="align-items:center"><span style="flex:1 1 100%;font-weight:600" data-i18n="delSure"></span><button type="button" class="ghost danger" id="bYes" data-i18n="yes"></button><button type="button" class="ghost" id="bNo" data-i18n="no"></button></div>
         </div>
       </div>
 
@@ -304,7 +306,7 @@ var KEY="briefly.v1", MM=96/25.4, A1=177, A2=252;
 var framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
 
 var T={
-ru:{aPick:"Выбрать готовое обращение…",aPick:"Выбрать готовое обращение…",h_an:"Запятая в конце ставится автоматически. Первое слово текста после обращения станет со строчной буквы (кроме Sie, Ihr…). Отключить можно в настройках печати.",sSize:"Размер подписи",sX:"Влево — вправо",sY:"Вверх — вниз",sReset:"Сбросить размер и позицию",lowLbl:"После обращения начинать текст со строчной буквы",gPick:"Выбрать готовую фразу…",gHint:"Выбери фразу из списка или напиши свою в поле ниже.",sec_abs:"Отправитель",sec_emp:"Получатель",sec_vm:"Пометка на конверте",sec_dat:"Дата",sec_bet:"Тема письма",sec_an:"Обращение",sec_txt:"Текст письма",sec_gr:"Заключительная фраза",sec_sig:"Подпись",sec_anl:"Приложения",sec_name:"Имя под подписью",sScanH:"Фото или скан подписи на белой бумаге. Белый фон уберётся сам.",sPick:"Загрузить с устройства",sub:"Письмо по DIN 5008",edit:"Письмо",prev:"Просмотр",print:"Печать",pdf:"Скачать PDF",pdfBusy:"Готовлю PDF…",pdfOk:"PDF сохранён",pdfFail:"Не удалось сохранить PDF. Попробуй ещё раз или открой файл страницы в Chrome/Firefox.",letters:"Мои письма",new:"Новое",dup:"Копия",del:"Удалить",delSure:"Точно удалить?",
+ru:{aPick:"Выбрать готовое обращение…",aPick:"Выбрать готовое обращение…",h_an:"Запятая в конце ставится автоматически. Первое слово текста после обращения станет со строчной буквы (кроме Sie, Ihr…). Отключить можно в настройках печати.",sSize:"Размер подписи",sX:"Влево — вправо",sY:"Вверх — вниз",sReset:"Сбросить размер и позицию",lowLbl:"После обращения начинать текст со строчной буквы",gPick:"Выбрать готовую фразу…",gHint:"Выбери фразу из списка или напиши свою в поле ниже.",sec_abs:"Отправитель",sec_emp:"Получатель",sec_vm:"Пометка на конверте",sec_dat:"Дата",sec_bet:"Тема письма",sec_an:"Обращение",sec_txt:"Текст письма",sec_gr:"Заключительная фраза",sec_sig:"Подпись",sec_anl:"Приложения",sec_name:"Имя под подписью",sScanH:"Фото или скан подписи на белой бумаге. Белый фон уберётся сам.",sPick:"Загрузить с устройства",sub:"Письмо по DIN 5008",edit:"Письмо",prev:"Просмотр",print:"Печать",pdf:"Скачать PDF",pdfBusy:"Готовлю PDF…",pdfOk:"PDF сохранён",pdfFail:"Не удалось сохранить PDF. Попробуй ещё раз или открой файл страницы в Chrome/Firefox.",letters:"Мои письма",new:"Новое",dup:"Копия",del:"Удалить",delSure:"Точно удалить?",yes:"Да",no:"Нет",
 h_abs:"Твои данные. Они попадут в строку над адресом и в блок справа.",h_emp:"Адрес получателя по полям. Пустые поля пропускаются.",
 h_vm:"Необязательно, например «Einschreiben» или «Persönlich».",h_dat:"Город и дата. По умолчанию стоит сегодняшняя дата.",h_bet:"Коротко о сути. Слово «Betreff» писать не нужно.",
 h_txt:"Пустая строка начинает новый абзац. **жирный**, *курсив*. Строка из трёх дефисов --- начинает новую страницу.",
@@ -315,7 +317,7 @@ fFont:"Шрифт",fSize:"Размер шрифта, pt",fPn:"Номера ст�
 test:"Пробная печать",hTest:"Печатает рамку окна конверта на чистом листе. Приложи к конверту и подбери сдвиг.",io:"Экспорт и импорт",local:"Данные хранятся только в этом браузере.",
 ioH:"Скопируй текст или скачай файл. Для импорта вставь текст сюда или выбери файл и нажми «Импортировать».",copy:"Копировать",dl:"Скачать файл",imp:"Импортировать",close:"Закрыть",copied:"Скопировано",imported:"Импортировано писем: ",bad:"Не удалось прочитать данные.",
 framed:"Печать из этого окна недоступна. Нажми «Скачать PDF» и распечатай файл, либо открой файл страницы в Chrome или Firefox.",untitled:"Без названия",pages:"Страниц: ",newName:"Новое письмо"},
-uk:{aPick:"Обрати готове звернення…",h_an:"Кома в кінці ставиться автоматично. Перше слово тексту після звернення стане з малої літери (крім Sie, Ihr…). Вимкнути можна в налаштуваннях друку.",sSize:"Розмір підпису",sX:"Ліворуч — праворуч",sY:"Вгору — вниз",sReset:"Скинути розмір і позицію",lowLbl:"Після звернення починати текст з малої літери",gPick:"Обрати готову фразу…",gHint:"Обери фразу зі списку або напиши свою в полі нижче.",sec_abs:"Відправник",sec_emp:"Одержувач",sec_vm:"Позначка на конверті",sec_dat:"Дата",sec_bet:"Тема листа",sec_an:"Звернення",sec_txt:"Текст листа",sec_gr:"Завершальна фраза",sec_sig:"Підпис",sec_anl:"Додатки",sec_name:"Ім’я під підписом",sScanH:"Фото чи скан підпису на білому папері. Білий фон прибереться сам.",sPick:"Завантажити з пристрою",sub:"Лист за DIN 5008",edit:"Лист",prev:"Перегляд",print:"Друк",pdf:"Завантажити PDF",pdfBusy:"Готую PDF…",pdfOk:"PDF збережено",pdfFail:"Не вдалося зберегти PDF. Спробуй ще раз або відкрий файл сторінки в Chrome/Firefox.",letters:"Мої листи",new:"Новий",dup:"Копія",del:"Видалити",delSure:"Точно видалити?",
+uk:{aPick:"Обрати готове звернення…",h_an:"Кома в кінці ставиться автоматично. Перше слово тексту після звернення стане з малої літери (крім Sie, Ihr…). Вимкнути можна в налаштуваннях друку.",sSize:"Розмір підпису",sX:"Ліворуч — праворуч",sY:"Вгору — вниз",sReset:"Скинути розмір і позицію",lowLbl:"Після звернення починати текст з малої літери",gPick:"Обрати готову фразу…",gHint:"Обери фразу зі списку або напиши свою в полі нижче.",sec_abs:"Відправник",sec_emp:"Одержувач",sec_vm:"Позначка на конверті",sec_dat:"Дата",sec_bet:"Тема листа",sec_an:"Звернення",sec_txt:"Текст листа",sec_gr:"Завершальна фраза",sec_sig:"Підпис",sec_anl:"Додатки",sec_name:"Ім’я під підписом",sScanH:"Фото чи скан підпису на білому папері. Білий фон прибереться сам.",sPick:"Завантажити з пристрою",sub:"Лист за DIN 5008",edit:"Лист",prev:"Перегляд",print:"Друк",pdf:"Завантажити PDF",pdfBusy:"Готую PDF…",pdfOk:"PDF збережено",pdfFail:"Не вдалося зберегти PDF. Спробуй ще раз або відкрий файл сторінки в Chrome/Firefox.",letters:"Мої листи",new:"Новий",dup:"Копія",del:"Видалити",delSure:"Точно видалити?",yes:"Так",no:"Ні",
 h_abs:"Твої дані. Вони потраплять у рядок над адресою та в блок праворуч.",h_emp:"Адреса одержувача по полях. Порожні поля пропускаються.",
 h_vm:"Необов’язково, наприклад «Einschreiben» або «Persönlich».",h_dat:"Місто й дата. За замовчуванням стоїть сьогоднішня дата.",h_bet:"Коротко про суть. Слово «Betreff» писати не потрібно.",
 h_txt:"Порожній рядок починає новий абзац. **жирний**, *курсив*. Рядок із трьох дефісів --- починає нову сторінку.",
@@ -326,7 +328,7 @@ fFont:"Шрифт",fSize:"Розмір шрифту, pt",fPn:"Нумерація
 test:"Пробний друк",hTest:"Друкує рамку вікна конверта на чистому аркуші. Приклади до конверта й добери зсув.",io:"Експорт та імпорт",local:"Дані зберігаються лише в цьому браузері.",
 ioH:"Скопіюй текст або завантаж файл. Для імпорту встав текст сюди чи обери файл і натисни «Імпортувати».",copy:"Копіювати",dl:"Завантажити файл",imp:"Імпортувати",close:"Закрити",copied:"Скопійовано",imported:"Імпортовано листів: ",bad:"Не вдалося прочитати дані.",
 framed:"Друк із цього вікна недоступний. Натисни «Завантажити PDF» і роздрукуй файл, або відкрий файл сторінки в Chrome чи Firefox.",untitled:"Без назви",pages:"Сторінок: ",newName:"Новий лист"},
-de:{aPick:"Vorgegebene Anrede wählen …",h_an:"Das Komma am Ende wird automatisch gesetzt. Das erste Wort des Textes wird kleingeschrieben (außer Sie, Ihr …). In den Druckeinstellungen abschaltbar.",sSize:"Größe der Unterschrift",sX:"Links — rechts",sY:"Hoch — runter",sReset:"Größe und Position zurücksetzen",lowLbl:"Text nach der Anrede klein beginnen",gPick:"Vorgegebene Formel wählen …",gHint:"Formel aus der Liste wählen oder unten selbst schreiben.",sec_abs:"",sec_emp:"",sec_vm:"",sec_dat:"",sec_bet:"",sec_an:"",sec_txt:"",sec_gr:"",sec_sig:"",sec_anl:"",sec_name:"",sScanH:"Foto oder Scan der Unterschrift auf weißem Papier. Der weiße Hintergrund wird entfernt.",sPick:"Vom Gerät hochladen",sub:"Brief nach DIN 5008",edit:"Brief",prev:"Vorschau",print:"Drucken",pdf:"PDF herunterladen",pdfBusy:"PDF wird erstellt …",pdfOk:"PDF gespeichert",pdfFail:"PDF konnte nicht gespeichert werden. Erneut versuchen oder die Datei in Chrome/Firefox öffnen.",letters:"Meine Briefe",new:"Neu",dup:"Kopie",del:"Löschen",delSure:"Wirklich löschen?",
+de:{aPick:"Vorgegebene Anrede wählen …",h_an:"Das Komma am Ende wird automatisch gesetzt. Das erste Wort des Textes wird kleingeschrieben (außer Sie, Ihr …). In den Druckeinstellungen abschaltbar.",sSize:"Größe der Unterschrift",sX:"Links — rechts",sY:"Hoch — runter",sReset:"Größe und Position zurücksetzen",lowLbl:"Text nach der Anrede klein beginnen",gPick:"Vorgegebene Formel wählen …",gHint:"Formel aus der Liste wählen oder unten selbst schreiben.",sec_abs:"",sec_emp:"",sec_vm:"",sec_dat:"",sec_bet:"",sec_an:"",sec_txt:"",sec_gr:"",sec_sig:"",sec_anl:"",sec_name:"",sScanH:"Foto oder Scan der Unterschrift auf weißem Papier. Der weiße Hintergrund wird entfernt.",sPick:"Vom Gerät hochladen",sub:"Brief nach DIN 5008",edit:"Brief",prev:"Vorschau",print:"Drucken",pdf:"PDF herunterladen",pdfBusy:"PDF wird erstellt …",pdfOk:"PDF gespeichert",pdfFail:"PDF konnte nicht gespeichert werden. Erneut versuchen oder die Datei in Chrome/Firefox öffnen.",letters:"Meine Briefe",new:"Neu",dup:"Kopie",del:"Löschen",delSure:"Wirklich löschen?",yes:"Ja",no:"Nein",
 h_abs:"Ihre Daten. Sie erscheinen über der Anschrift und im Block rechts.",h_emp:"Anschrift des Empfängers in einzelnen Feldern. Leere Felder entfallen.",
 h_vm:"Optional, z. B. „Einschreiben“ oder „Persönlich“.",h_dat:"Ort und Datum. Standard ist das heutige Datum.",h_bet:"Kurz und konkret. Das Wort „Betreff“ entfällt.",
 h_txt:"Eine Leerzeile beginnt einen neuen Absatz. **fett**, *kursiv*. Eine Zeile mit --- beginnt eine neue Seite.",
@@ -718,13 +720,13 @@ function init(){
   $("letterSel").addEventListener("change",function(){setCur(this.value)});
   $("bNew").addEventListener("click",function(){var n=blank(cur());S.letters.push(n);setCur(n.id);toast(t("newName"))});
   $("bDup").addEventListener("click",function(){var c=JSON.parse(JSON.stringify(cur()));c.id=uid();S.letters.push(c);setCur(c.id)});
-  $("bDel").addEventListener("click",function(){
-    var b=this;
-    if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent=t("delSure");clearTimeout(tDel);tDel=setTimeout(function(){b.dataset.arm="0";b.textContent=t("del")},3500);return}
-    clearTimeout(tDel);b.dataset.arm="0";b.textContent=t("del");
+  function delUi(ask){$("letterBtns").hidden=ask;$("delConfirm").hidden=!ask}
+  $("bDel").addEventListener("click",function(){delUi(true)});
+  $("bNo").addEventListener("click",function(){delUi(false)});
+  $("bYes").addEventListener("click",function(){
     if(S.letters.length<=1){var nb=blank(cur());S.letters=[nb];S.cur=nb.id}
     else{S.letters=S.letters.filter(function(x){return x.id!==S.cur});S.cur=S.letters[0].id}
-    fillLetters();fillFields();paint();save();
+    delUi(false);fillLetters();fillFields();paint();save();
   });
   $("aSel").addEventListener("change",function(){
     var v=this.value;if(v==="")return;
