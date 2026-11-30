@@ -279,8 +279,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
           <label class="chk"><input type="checkbox" id="s_low" data-s="lower"><span data-i18n="lowLbl"></span></label>
           <div><span class="lbl" data-i18n="fOff"></span>
             <div class="row"><input type="number" step="0.5" min="-10" max="10" id="s_ox" data-s="ox" aria-label="x"><input type="number" step="0.5" min="-10" max="10" id="s_oy" data-s="oy" aria-label="y"></div></div>
-          <p class="hint" style="margin:0" data-i18n="hTest"></p>
-          <div class="row"><button type="button" class="ghost" id="bTest" data-i18n="test"></button><button type="button" class="ghost" id="bIO" data-i18n="io"></button></div>
           <p class="hint" style="margin:0" data-i18n="local"></p>
         </div>
       </div>
@@ -297,20 +295,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 <div id="measure" class="flow"></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastB" hidden></button></div>
 
-<div class="ov" id="ov">
-  <div class="dlg">
-    <h3 style="margin:0 0 4px" data-i18n="io"></h3>
-    <p class="hint" data-i18n="ioH"></p>
-    <textarea id="ioTxt" aria-label="JSON" spellcheck="false"></textarea>
-    <div class="row" style="margin-top:10px">
-      <button type="button" class="ghost" id="ioCopy" data-i18n="copy"></button>
-      <button type="button" class="ghost" id="ioDl" data-i18n="dl"></button>
-      <button type="button" class="primary" id="ioImp" data-i18n="imp"></button>
-      <button type="button" class="ghost" id="ioClose" data-i18n="close"></button>
-    </div>
-    <div style="margin-top:10px"><input type="file" id="ioFile" accept=".json,application/json" aria-label="JSON file"></div>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -386,16 +370,6 @@ function blank(from){
   return {id:uid(),sender:from?JSON.parse(JSON.stringify(from.sender)):{name:"",street:"",zip:"",phone:"",email:""},
     vermerk:"",rname:"",rline2:"",rstreet:"",rzip:"",rcountry:"",place:from?from.place:"",date:todayISO(),subject:"",anrede:"Sehr geehrte Damen und Herren,",body:"",
     closing:"Mit freundlichen Grüßen",sigName:from?from.sigName:"",sigData:from?from.sigData:"",sigH:from?from.sigH:14,sigX:from?from.sigX:0,sigY:from?from.sigY:0,anlagen:""};
-}
-function sample(){
-  var L=blank(null);
-  L.sender={name:"Max Mustermann",street:"Musterstraße 12",zip:"12345 Musterstadt",phone:"0123 456789",email:"max@example.de"};
-  L.place="Musterstadt";L.vermerk="Einschreiben";
-  L.rname="Jobcenter Musterstadt";L.rline2="Team Leistung";L.rstreet="Amtsstraße 5";L.rzip="12345 Musterstadt";
-  L.subject="Bitte um einen Termin, Aktenzeichen 123ABC456";
-  L.body="ich bitte Sie um einen Termin zu folgendem Anliegen: Änderung meiner Kontaktdaten.\n\nIch bin **montags bis donnerstags** von 14 bis 17 Uhr erreichbar. Bitte schicken Sie mir einen Terminvorschlag schriftlich oder rufen Sie mich an.\n\nVielen Dank für Ihre Hilfe.";
-  L.anlagen="Kopie meines Ausweises";
-  return L;
 }
 function recText(L){return [L.rname,L.rline2,L.rstreet,L.rzip,L.rcountry].map(function(x){return (x||"").trim()}).filter(Boolean).join("\n")}
 function norm(L){
@@ -717,19 +691,10 @@ async function savePdf(){
   }catch(e){toast(t("pdfFail"))}
   finally{if(stage&&stage.parentNode)stage.parentNode.removeChild(stage);btn.disabled=false}
 }
-function exportJSON(){return JSON.stringify({app:"briefly",version:1,letters:S.letters},null,1)}
-function importData(txt){
-  try{
-    var o=JSON.parse(txt),arr=Array.isArray(o)?o:o.letters;
-    if(!arr||!arr.length)throw new Error("empty");
-    var n=0;arr.forEach(function(x){x=norm(Object.assign({},x));var b=blank(null);Object.keys(b).forEach(function(k){if(x[k]!=null&&k!=="id")b[k]=x[k]});if(!b.sender||typeof b.sender!=="object")b.sender=blank(null).sender;S.letters.push(b);S.cur=b.id;n++});
-    fillLetters();fillFields();paint();save();toast(t("imported")+n);$("ov").classList.remove("on");
-  }catch(e){toast(t("bad"))}
-}
 
 function init(){
   S=load();
-  if(!S){var L=sample();S={set:Object.assign({},DEF),letters:[L],cur:L.id}}
+  if(!S){var L=blank(null);S={set:Object.assign({},DEF),letters:[L],cur:L.id}}
   S.set=Object.assign({},DEF,S.set);
   setupSig();M=$("measure");
   applyLang();fillFields();paint();
@@ -777,20 +742,6 @@ function init(){
   });
   $("btnPrint").addEventListener("click",function(){doPrint(false)});
   $("btnPdf").addEventListener("click",savePdf);
-  $("bTest").addEventListener("click",function(){doPrint(true)});
-  $("bIO").addEventListener("click",function(){$("ioTxt").value=exportJSON();$("ov").classList.add("on")});
-  $("ioClose").addEventListener("click",function(){$("ov").classList.remove("on")});
-  $("ioCopy").addEventListener("click",function(){
-    var ta=$("ioTxt");ta.select();var ok=false;
-    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value);ok=true}else ok=document.execCommand("copy")}catch(e){try{ok=document.execCommand("copy")}catch(x){}}
-    if(ok)toast(t("copied"));
-  });
-  $("ioDl").addEventListener("click",function(){
-    try{var b=new Blob([$("ioTxt").value],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="briefly-briefe.json";document.body.appendChild(a);a.click();a.remove()}catch(e){}
-  });
-  $("ioImp").addEventListener("click",function(){importData($("ioTxt").value)});
-  $("ioFile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importData(String(r.result))};r.readAsText(f)});
-  $("ov").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
   window.addEventListener("resize",fitScale);
 }
 init();
