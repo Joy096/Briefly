@@ -50,6 +50,7 @@
 | --- | --- |
 | `index.html` | весь сайт |
 | `CNAME` | домен для GitHub Pages (не удалять) |
+| `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest` | иконка сайта для вкладок, закладок и экрана «Домой» |
 | `Note.md` | заметки о проекте для новых чатов |
 
 ---
