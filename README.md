@@ -6,7 +6,7 @@
 
 *Der Brief nach DIN 5008, einfach und kostenlos.*
 
-### [Открыть сайт](http://briefly-de.duckdns.org/)
+### [Открыть сайт](https://briefly-de.duckdns.org/)
 
 `briefly-de.duckdns.org`
 
