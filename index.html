@@ -96,9 +96,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .anz .gap{flex:0 1 2.5mm}
 .vermerk{flex:none;max-height:12.7mm;font-size:11pt;line-height:4.23mm;font-weight:700;overflow:hidden;white-space:pre-line}
 .recip{left:25mm;top:62.7mm;width:80mm;height:27.3mm;font-size:11pt;line-height:4.23mm;overflow:hidden;white-space:pre-line}
-.infob{right:20mm;top:50mm;width:max-content;min-width:49mm;max-width:75mm;white-space:pre-line;overflow-wrap:anywhere}
+.col{right:20mm;top:50mm;height:44mm;width:max-content;min-width:49mm;display:flex;flex-direction:column;justify-content:space-between}
+.infob{width:max-content;max-width:75mm;white-space:pre-line;overflow-wrap:anywhere}
 .infob .refs{margin-top:2mm}
-.datum{left:105mm;top:88mm;width:85mm;font-size:var(--fs);line-height:1.35;text-align:right;white-space:nowrap}
+.datum{font-size:var(--fs);line-height:1.35;white-space:nowrap}
 .pn{left:25mm;top:12mm;font-size:9pt;color:#333}
 .flow{position:absolute;left:25mm;width:165mm;display:flow-root;font-size:var(--fs);line-height:1.35;hyphens:manual;overflow-wrap:break-word}
 .flow>:last-child{margin-bottom:0}
@@ -575,9 +576,8 @@ function pageHtml(L,content,i,n){
     var rl=[s.name,s.street,s.zip].filter(Boolean).join(" · "),vm=(L.vermerk||"").trim();
     h+='<div class="anz">'+(S.set.rueck&&rl?'<div class="rueck">'+esc(rl)+'</div><i class="gap"></i>':"")+(vm?'<div class="vermerk">'+esc(vm)+'</div>':"")+'</div>';
     h+='<div class="recip">'+esc(recText(L))+'</div>';
-    h+=infoHtml(L);
     var dt=(L.place?esc(L.place)+", ":"")+esc(fmtDate(L.date));
-    h+='<div class="datum">'+dt+'</div>';
+    h+='<div class="col">'+infoHtml(L)+'<div class="datum">'+dt+'</div></div>';
   }
   var pn=S.set.pn;
   if(n>1&&((pn==="1")||(pn==="2"&&i>=1)))h+='<div class="pn">Seite '+(i+1)+' von '+n+'</div>';
