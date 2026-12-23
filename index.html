@@ -93,6 +93,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .mk{left:5mm;height:0;border-top:.3mm solid #555}
 .anz{left:25mm;top:45mm;width:80mm;height:17.7mm;display:flex;flex-direction:column;justify-content:flex-end}
 .rueck{flex:none;height:4.2mm;line-height:4.2mm;font-size:7pt;text-decoration:underline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anz .gap{flex:0 1 2.5mm}
 .vermerk{flex:none;max-height:12.7mm;font-size:11pt;line-height:4.23mm;font-weight:700;overflow:hidden;white-space:pre-line}
 .recip{left:25mm;top:62.7mm;width:80mm;height:27.3mm;font-size:11pt;line-height:4.23mm;overflow:hidden;white-space:pre-line}
 .infob{left:125mm;top:50mm;width:65mm;white-space:pre-line;overflow-wrap:anywhere}
@@ -572,7 +573,7 @@ function pageHtml(L,content,i,n){
   var s=L.sender,h='<div class="page"><div class="pin" style="'+offsetStyle()+'">'+marksHtml();
   if(i===0){
     var rl=[s.name,s.street,s.zip].filter(Boolean).join(" · "),vm=(L.vermerk||"").trim();
-    h+='<div class="anz">'+(S.set.rueck&&rl?'<div class="rueck">'+esc(rl)+'</div>':"")+(vm?'<div class="vermerk">'+esc(vm)+'</div>':"")+'</div>';
+    h+='<div class="anz">'+(S.set.rueck&&rl?'<div class="rueck">'+esc(rl)+'</div><i class="gap"></i>':"")+(vm?'<div class="vermerk">'+esc(vm)+'</div>':"")+'</div>';
     h+='<div class="recip">'+esc(recText(L))+'</div>';
     h+=infoHtml(L);
     var dt=(L.place?esc(L.place)+", ":"")+esc(fmtDate(L.date));
