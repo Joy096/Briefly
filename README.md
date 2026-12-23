@@ -35,7 +35,9 @@
 *   ✍️ **Подпись:** нарисовать, напечатать или загрузить с устройства. Белый фон скана убирается сам, размер и положение подписи двигаются ползунками.
 *   📑 **Много страниц:** длинное письмо делится на листы, есть нумерация. Строка `---` начинает новую страницу.
 *   🔤 **Жирный и курсив:** `**жирный**` и `*курсив*`, плюс кнопки B и I.
-*   🖨️ **Печать и PDF:** кнопка «Скачать PDF» и сдвиг печати по X и Y.
+*   📋 **Списки:** строка с `- ` или `1. ` становится пунктом списка.
+*   🔢 **Номера для ответа:** Ihr Zeichen, Ihre Nachricht vom и один номер со своим названием (например, Beitragsnummer).
+*   🖨️ **Печать и PDF:** кнопка «Скачать PDF» (текст можно выделять и искать) и сдвиг печати по X и Y.
 *   🗂️ **Несколько писем:** можно создавать новые и делать копии.
 
 ### 📖 Как пользоваться
@@ -56,7 +58,7 @@
 
 ### 🧩 Устройство проекта
 
-Это один статический файл `index.html`: ни сборки, ни сервера, ни зависимостей в репозитории. Сайт раздаётся через GitHub Pages. Шрифты подключаются с Google Fonts, а для PDF по нажатию подгружаются html2canvas и jsPDF.
+Это один статический файл `index.html` и папка `fonts` со шрифтами для PDF: ни сборки, ни сервера. Сайт раздаётся через GitHub Pages. Шрифты подключаются с Google Fonts, а для PDF по нажатию подгружается jsPDF (и html2canvas, если в письме есть символы, которых нет в шрифте).
 
 ---
 
@@ -77,7 +79,9 @@
 *   ✍️ **Підпис:** намалювати, надрукувати або завантажити з пристрою. Білий фон скана прибирається сам, розмір і положення підпису рухаються повзунками.
 *   📑 **Багато сторінок:** довгий лист ділиться на аркуші, є нумерація. Рядок `---` починає нову сторінку.
 *   🔤 **Жирний і курсив:** `**жирний**` та `*курсив*`, а також кнопки B і I.
-*   🖨️ **Друк і PDF:** кнопка «Завантажити PDF» і зсув друку по X та Y.
+*   📋 **Списки:** рядок із `- ` або `1. ` стає пунктом списку.
+*   🔢 **Номери для відповіді:** Ihr Zeichen, Ihre Nachricht vom і один номер зі своєю назвою (наприклад, Beitragsnummer).
+*   🖨️ **Друк і PDF:** кнопка «Завантажити PDF» (текст можна виділяти й шукати) і зсув друку по X та Y.
 *   🗂️ **Кілька листів:** можна створювати нові та робити копії.
 
 ### 📖 Як користуватися
@@ -98,7 +102,7 @@
 
 ### 🧩 Будова проєкту
 
-Це один статичний файл `index.html`: жодного збирання, сервера чи залежностей у репозиторії. Сайт роздається через GitHub Pages. Шрифти підключаються з Google Fonts, а для PDF після натискання підвантажуються html2canvas і jsPDF.
+Це один статичний файл `index.html` і папка `fonts` зі шрифтами для PDF: жодного збирання чи сервера. Сайт роздається через GitHub Pages. Шрифти підключаються з Google Fonts, а для PDF після натискання підвантажується jsPDF (і html2canvas, якщо в листі є символи, яких немає у шрифті).
 
 ---
 
@@ -119,7 +123,9 @@
 *   ✍️ **Unterschrift:** zeichnen, tippen oder vom Gerät hochladen. Der weiße Hintergrund eines Scans wird automatisch entfernt, Größe und Position lassen sich mit Reglern anpassen.
 *   📑 **Mehrere Seiten:** Ein langer Brief wird auf mehrere Blätter verteilt, mit Seitenzahlen. Eine Zeile mit `---` beginnt eine neue Seite.
 *   🔤 **Fett und kursiv:** `**fett**` und `*kursiv*`, dazu die Schaltflächen B und I.
-*   🖨️ **Drucken und PDF:** Schaltfläche „PDF herunterladen“ und Druckversatz in X und Y.
+*   📋 **Listen:** Eine Zeile mit `- ` oder `1. ` wird zum Listenpunkt.
+*   🔢 **Bezugszeichen:** Ihr Zeichen, Ihre Nachricht vom und eine Nummer mit eigener Bezeichnung (z. B. Beitragsnummer).
+*   🖨️ **Drucken und PDF:** Schaltfläche „PDF herunterladen“ (Text markierbar und durchsuchbar) und Druckversatz in X und Y.
 *   🗂️ **Mehrere Briefe:** neue Briefe anlegen und Kopien erstellen.
 
 ### 📖 So geht’s
@@ -140,7 +146,7 @@
 
 ### 🧩 Aufbau des Projekts
 
-Das Projekt besteht aus einer einzigen statischen Datei `index.html`: kein Build, kein Server, keine Abhängigkeiten im Repository. Die Seite wird über GitHub Pages ausgeliefert. Die Schriften kommen von Google Fonts, für das PDF werden beim Klick html2canvas und jsPDF nachgeladen.
+Das Projekt besteht aus einer statischen Datei `index.html` und dem Ordner `fonts` mit den Schriften für das PDF: kein Build, kein Server. Die Seite wird über GitHub Pages ausgeliefert. Die Schriften kommen von Google Fonts, für das PDF wird beim Klick jsPDF nachgeladen (und html2canvas, falls der Brief Zeichen enthält, die der Schrift fehlen).
 
 ---
 
@@ -161,7 +167,9 @@ Das Projekt besteht aus einer einzigen statischen Datei `index.html`: kein Build
 *   ✍️ **Signature:** draw it, type it, or upload it from your device. The white background of a scan is removed automatically, and size and position are adjusted with sliders.
 *   📑 **Multiple pages:** a long letter is split across sheets, with page numbers. A line with `---` starts a new page.
 *   🔤 **Bold and italic:** `**bold**` and `*italic*`, plus B and I buttons.
-*   🖨️ **Print and PDF:** a "Download PDF" button and a print offset in X and Y.
+*   📋 **Lists:** a line starting with `- ` or `1. ` becomes a list item.
+*   🔢 **Reference numbers:** Ihr Zeichen, Ihre Nachricht vom and one number with your own label (e.g. Beitragsnummer).
+*   🖨️ **Print and PDF:** a "Download PDF" button (selectable, searchable text) and a print offset in X and Y.
 *   🗂️ **Several letters:** create new ones and make copies.
 
 ### 📖 How to use it
@@ -182,7 +190,7 @@ Das Projekt besteht aus einer einzigen statischen Datei `index.html`: kein Build
 
 ### 🧩 Project structure
 
-The project is a single static file, `index.html`: no build, no server, no dependencies in the repository. The site is served through GitHub Pages. Fonts come from Google Fonts, and html2canvas and jsPDF are loaded on demand for the PDF.
+The project is a single static file, `index.html`, plus a `fonts` folder for the PDF: no build, no server. The site is served through GitHub Pages. Fonts come from Google Fonts, and jsPDF is loaded on demand for the PDF (plus html2canvas if the letter has characters the font lacks).
 
 ---
 

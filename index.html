@@ -64,7 +64,7 @@ textarea{resize:vertical;line-height:1.4}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .warn{color:var(--warn);font-size:13px;margin:6px 0 0}
 .tb{display:flex;gap:6px;margin-bottom:6px}
-.tb button{width:34px;padding:4px 0}
+.tb button{min-width:34px;padding:4px 6px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px}
 .chk input{width:18px;height:18px;accent-color:var(--accent)}
 .lbl{display:block;font-size:13px;color:var(--muted);margin:0 0 3px}
@@ -91,15 +91,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .pin{position:absolute;inset:0}
 .pin>*{position:absolute}
 .mk{left:5mm;height:0;border-top:.3mm solid #555}
-.rueck{left:20mm;top:45mm;width:85mm;height:5mm;line-height:5mm;font-size:7pt;text-decoration:underline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vermerk{left:20mm;top:50mm;width:85mm;height:12.7mm;font-size:11pt;line-height:4.23mm;font-weight:700;overflow:hidden;white-space:pre-line}
-.recip{left:20mm;top:62.7mm;width:85mm;height:27.3mm;font-size:11pt;line-height:4.23mm;overflow:hidden;white-space:pre-line}
-.infob{left:125mm;top:50mm;width:75mm;font-size:10pt;line-height:1.4;white-space:pre-line;overflow:hidden}
-.datum{left:125mm;top:86mm;width:75mm;font-size:10pt}
+.anz{left:25mm;top:45mm;width:80mm;height:17.7mm;display:flex;flex-direction:column;justify-content:flex-end}
+.rueck{flex:none;height:4.2mm;line-height:4.2mm;font-size:7pt;text-decoration:underline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vermerk{flex:none;max-height:12.7mm;font-size:11pt;line-height:4.23mm;font-weight:700;overflow:hidden;white-space:pre-line}
+.recip{left:25mm;top:62.7mm;width:80mm;height:27.3mm;font-size:11pt;line-height:4.23mm;overflow:hidden;white-space:pre-line}
+.infob{left:125mm;top:50mm;width:65mm;white-space:pre-line;overflow-wrap:anywhere}
+.infob .refs{margin-top:2mm}
+.datum{left:105mm;top:88mm;width:85mm;font-size:var(--fs);line-height:1.35;text-align:right;white-space:nowrap}
 .pn{left:25mm;top:12mm;font-size:9pt;color:#333}
-.flow{position:absolute;left:25mm;width:165mm;display:flow-root;font-size:var(--fs);line-height:1.35;hyphens:auto;overflow-wrap:break-word}
+.flow{position:absolute;left:25mm;width:165mm;display:flow-root;font-size:var(--fs);line-height:1.35;hyphens:manual;overflow-wrap:break-word}
 .flow>:last-child{margin-bottom:0}
 .flow p{margin:0 0 1.35em;white-space:pre-wrap}
+.flow p.li{position:relative;padding-left:1.9em}
+.flow p.tight{margin-bottom:0}
+.flow .mkr{position:absolute;left:0}
 .flow .subj{font-weight:700;margin:0 0 1.35em}
 .closing{margin:0}
 .closing .sig{display:flex;align-items:flex-start}
@@ -203,6 +208,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
       </div>
 
       <div class="card">
+        <h3>Bezug</h3>
+        <div class="trn" data-i18n="sec_ref"></div>
+        <p class="hint" data-i18n="h_ref"></p>
+        <div class="stack">
+          <input type="text" id="f_iz" data-k="refZeichen" placeholder="Ihr Zeichen" aria-label="Ihr Zeichen" autocomplete="off">
+          <input type="text" id="f_in" data-k="refVom" placeholder="Ihre Nachricht vom (TT.MM.JJJJ)" aria-label="Ihre Nachricht vom" autocomplete="off">
+          <div class="row">
+            <input type="text" id="f_ol" data-k="refLabel" placeholder="z. B. Beitragsnummer" aria-label="Bezeichnung" autocomplete="off">
+            <input type="text" id="f_ov" data-k="refValue" placeholder="Nummer" aria-label="Nummer" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <h3>Datum</h3>
         <div class="trn" data-i18n="sec_dat"></div>
         <p class="hint" data-i18n="h_dat"></p>
@@ -231,6 +250,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
         <div class="tb">
           <button type="button" class="ghost" id="tbB" aria-label="Bold"><b>B</b></button>
           <button type="button" class="ghost" id="tbI" aria-label="Italic"><i>I</i></button>
+          <button type="button" class="ghost" id="tbU" aria-label="Liste">•</button>
+          <button type="button" class="ghost" id="tbN" aria-label="Nummerierte Liste">1. 2.</button>
         </div>
         <textarea id="f_bd" data-k="body" rows="14" aria-label="Text"></textarea>
       </div>
@@ -314,10 +335,10 @@ var KEY="briefly.v1", MM=96/25.4, A1=177, A2=252;
 var framed=false; try{framed=window.self!==window.top}catch(e){framed=true}
 
 var T={
-ru:{aPick:"Выбрать готовое обращение…",aPick:"Выбрать готовое обращение…",h_an:"Запятая в конце ставится автоматически. Первое слово текста после обращения станет со строчной буквы (кроме Sie, Ihr…). Отключить можно в настройках печати.",sSize:"Размер подписи",sX:"Влево — вправо",sY:"Вверх — вниз",sReset:"Сбросить размер и позицию",lowLbl:"После обращения начинать текст со строчной буквы",gPick:"Выбрать готовую фразу…",gHint:"Выбери фразу из списка или напиши свою в поле ниже.",sec_abs:"Отправитель",sec_emp:"Получатель",sec_vm:"Пометка на конверте",sec_dat:"Дата",sec_bet:"Тема письма",sec_an:"Обращение",sec_txt:"Текст письма",sec_gr:"Заключительная фраза",sec_sig:"Подпись",sec_anl:"Приложения",sec_name:"Имя под подписью",sScanH:"Фото или скан подписи на белой бумаге. Белый фон уберётся сам.",sPick:"Загрузить с устройства",sub:"Письмо по DIN 5008",edit:"Письмо",prev:"Просмотр",print:"Печать",pdf:"Скачать PDF",pdfBusy:"Готовлю PDF…",pdfOk:"PDF сохранён",pdfFail:"Не удалось сохранить PDF. Попробуй ещё раз или открой файл страницы в Chrome/Firefox.",letters:"Мои письма",new:"Новое",dup:"Копия",del:"Удалить",delSure:"Точно удалить?",yes:"Да",no:"Нет",
+ru:{sec_ref:"Номера и ссылки на письмо",h_ref:"Необязательно. Номер дела и дата письма, на которое отвечаешь, плюс один номер со своим названием. Пустые поля не печатаются.",aPick:"Выбрать готовое обращение…",aPick:"Выбрать готовое обращение…",h_an:"Запятая в конце ставится автоматически. Первое слово текста после обращения станет со строчной буквы (кроме Sie, Ihr…). Отключить можно в настройках печати.",sSize:"Размер подписи",sX:"Влево — вправо",sY:"Вверх — вниз",sReset:"Сбросить размер и позицию",lowLbl:"После обращения начинать текст со строчной буквы",gPick:"Выбрать готовую фразу…",gHint:"Выбери фразу из списка или напиши свою в поле ниже.",sec_abs:"Отправитель",sec_emp:"Получатель",sec_vm:"Пометка на конверте",sec_dat:"Дата",sec_bet:"Тема письма",sec_an:"Обращение",sec_txt:"Текст письма",sec_gr:"Заключительная фраза",sec_sig:"Подпись",sec_anl:"Приложения",sec_name:"Имя под подписью",sScanH:"Фото или скан подписи на белой бумаге. Белый фон уберётся сам.",sPick:"Загрузить с устройства",sub:"Письмо по DIN 5008",edit:"Письмо",prev:"Просмотр",print:"Печать",pdf:"Скачать PDF",pdfBusy:"Готовлю PDF…",pdfOk:"PDF сохранён",pdfFail:"Не удалось сохранить PDF. Попробуй ещё раз или открой файл страницы в Chrome/Firefox.",letters:"Мои письма",new:"Новое",dup:"Копия",del:"Удалить",delSure:"Точно удалить?",yes:"Да",no:"Нет",
 h_abs:"Твои данные. Они попадут в строку над адресом и в блок справа.",h_emp:"Адрес получателя по полям. Пустые поля пропускаются.",
 h_vm:"Необязательно, например «Einschreiben» или «Persönlich».",h_dat:"Город и дата. По умолчанию стоит сегодняшняя дата.",h_bet:"Коротко о сути. Слово «Betreff» писать не нужно.",
-h_txt:"Пустая строка начинает новый абзац. **жирный**, *курсив*. Строка из трёх дефисов --- начинает новую страницу.",
+h_txt:"Пустая строка начинает новый абзац. **жирный**, *курсив*. Строка из трёх дефисов --- начинает новую страницу. Строка с «- » или «1. » становится пунктом списка.",
 h_sig:"Нарисуй подпись пальцем или мышью, напечатай её или загрузи скан.",sDraw:"Рисовать",sType:"Текстом",sScan:"С устройства",sClr:"Убрать подпись",sPh:"Имя для подписи",sNamePh:"Если пусто, берётся имя отправителя",
 h_anl:"Необязательно: по одному приложению на строку.",setT:"Настройки печати",
 tipT:"Чтобы текст при печати не был мелким. ",tipB:"В окне печати выбери бумагу A4, масштаб 100% («Реальный размер»), поля «Нет», колонтитулы выключи. Режим «По размеру страницы» уменьшает письмо.",
@@ -325,10 +346,10 @@ fFont:"Шрифт",fSize:"Размер шрифта, pt",fPn:"Номера ст�
 test:"Пробная печать",hTest:"Печатает рамку окна конверта на чистом листе. Приложи к конверту и подбери сдвиг.",io:"Экспорт и импорт",local:"Данные хранятся только в этом браузере.",
 ioH:"Скопируй текст или скачай файл. Для импорта вставь текст сюда или выбери файл и нажми «Импортировать».",copy:"Копировать",dl:"Скачать файл",imp:"Импортировать",close:"Закрыть",copied:"Скопировано",imported:"Импортировано писем: ",bad:"Не удалось прочитать данные.",
 framed:"Печать из этого окна недоступна. Нажми «Скачать PDF» и распечатай файл, либо открой файл страницы в Chrome или Firefox.",untitled:"Без названия",pages:"Страниц: ",newName:"Новое письмо"},
-uk:{aPick:"Обрати готове звернення…",h_an:"Кома в кінці ставиться автоматично. Перше слово тексту після звернення стане з малої літери (крім Sie, Ihr…). Вимкнути можна в налаштуваннях друку.",sSize:"Розмір підпису",sX:"Ліворуч — праворуч",sY:"Вгору — вниз",sReset:"Скинути розмір і позицію",lowLbl:"Після звернення починати текст з малої літери",gPick:"Обрати готову фразу…",gHint:"Обери фразу зі списку або напиши свою в полі нижче.",sec_abs:"Відправник",sec_emp:"Одержувач",sec_vm:"Позначка на конверті",sec_dat:"Дата",sec_bet:"Тема листа",sec_an:"Звернення",sec_txt:"Текст листа",sec_gr:"Завершальна фраза",sec_sig:"Підпис",sec_anl:"Додатки",sec_name:"Ім’я під підписом",sScanH:"Фото чи скан підпису на білому папері. Білий фон прибереться сам.",sPick:"Завантажити з пристрою",sub:"Лист за DIN 5008",edit:"Лист",prev:"Перегляд",print:"Друк",pdf:"Завантажити PDF",pdfBusy:"Готую PDF…",pdfOk:"PDF збережено",pdfFail:"Не вдалося зберегти PDF. Спробуй ще раз або відкрий файл сторінки в Chrome/Firefox.",letters:"Мої листи",new:"Новий",dup:"Копія",del:"Видалити",delSure:"Точно видалити?",yes:"Так",no:"Ні",
+uk:{sec_ref:"Номери та посилання на лист",h_ref:"Необов’язково. Номер справи й дата листа, на який відповідаєш, плюс один номер зі своєю назвою. Порожні поля не друкуються.",aPick:"Обрати готове звернення…",h_an:"Кома в кінці ставиться автоматично. Перше слово тексту після звернення стане з малої літери (крім Sie, Ihr…). Вимкнути можна в налаштуваннях друку.",sSize:"Розмір підпису",sX:"Ліворуч — праворуч",sY:"Вгору — вниз",sReset:"Скинути розмір і позицію",lowLbl:"Після звернення починати текст з малої літери",gPick:"Обрати готову фразу…",gHint:"Обери фразу зі списку або напиши свою в полі нижче.",sec_abs:"Відправник",sec_emp:"Одержувач",sec_vm:"Позначка на конверті",sec_dat:"Дата",sec_bet:"Тема листа",sec_an:"Звернення",sec_txt:"Текст листа",sec_gr:"Завершальна фраза",sec_sig:"Підпис",sec_anl:"Додатки",sec_name:"Ім’я під підписом",sScanH:"Фото чи скан підпису на білому папері. Білий фон прибереться сам.",sPick:"Завантажити з пристрою",sub:"Лист за DIN 5008",edit:"Лист",prev:"Перегляд",print:"Друк",pdf:"Завантажити PDF",pdfBusy:"Готую PDF…",pdfOk:"PDF збережено",pdfFail:"Не вдалося зберегти PDF. Спробуй ще раз або відкрий файл сторінки в Chrome/Firefox.",letters:"Мої листи",new:"Новий",dup:"Копія",del:"Видалити",delSure:"Точно видалити?",yes:"Так",no:"Ні",
 h_abs:"Твої дані. Вони потраплять у рядок над адресою та в блок праворуч.",h_emp:"Адреса одержувача по полях. Порожні поля пропускаються.",
 h_vm:"Необов’язково, наприклад «Einschreiben» або «Persönlich».",h_dat:"Місто й дата. За замовчуванням стоїть сьогоднішня дата.",h_bet:"Коротко про суть. Слово «Betreff» писати не потрібно.",
-h_txt:"Порожній рядок починає новий абзац. **жирний**, *курсив*. Рядок із трьох дефісів --- починає нову сторінку.",
+h_txt:"Порожній рядок починає новий абзац. **жирний**, *курсив*. Рядок із трьох дефісів --- починає нову сторінку. Рядок із «- » або «1. » стає пунктом списку.",
 h_sig:"Намалюй підпис пальцем чи мишею, надрукуй його або завантаж скан.",sDraw:"Малювати",sType:"Текстом",sScan:"З пристрою",sClr:"Прибрати підпис",sPh:"Ім’я для підпису",sNamePh:"Якщо порожньо, береться ім’я відправника",
 h_anl:"Необов’язково: по одному додатку на рядок.",setT:"Налаштування друку",
 tipT:"Щоб текст під час друку не був дрібним. ",tipB:"У вікні друку обери папір A4, масштаб 100% («Реальний розмір»), поля «Немає», колонтитули вимкни. Режим «За розміром сторінки» зменшує лист.",
@@ -336,10 +357,10 @@ fFont:"Шрифт",fSize:"Розмір шрифту, pt",fPn:"Нумерація
 test:"Пробний друк",hTest:"Друкує рамку вікна конверта на чистому аркуші. Приклади до конверта й добери зсув.",io:"Експорт та імпорт",local:"Дані зберігаються лише в цьому браузері.",
 ioH:"Скопіюй текст або завантаж файл. Для імпорту встав текст сюди чи обери файл і натисни «Імпортувати».",copy:"Копіювати",dl:"Завантажити файл",imp:"Імпортувати",close:"Закрити",copied:"Скопійовано",imported:"Імпортовано листів: ",bad:"Не вдалося прочитати дані.",
 framed:"Друк із цього вікна недоступний. Натисни «Завантажити PDF» і роздрукуй файл, або відкрий файл сторінки в Chrome чи Firefox.",untitled:"Без назви",pages:"Сторінок: ",newName:"Новий лист"},
-de:{aPick:"Vorgegebene Anrede wählen …",h_an:"Das Komma am Ende wird automatisch gesetzt. Das erste Wort des Textes wird kleingeschrieben (außer Sie, Ihr …). In den Druckeinstellungen abschaltbar.",sSize:"Größe der Unterschrift",sX:"Links — rechts",sY:"Hoch — runter",sReset:"Größe und Position zurücksetzen",lowLbl:"Text nach der Anrede klein beginnen",gPick:"Vorgegebene Formel wählen …",gHint:"Formel aus der Liste wählen oder unten selbst schreiben.",sec_abs:"",sec_emp:"",sec_vm:"",sec_dat:"",sec_bet:"",sec_an:"",sec_txt:"",sec_gr:"",sec_sig:"",sec_anl:"",sec_name:"",sScanH:"Foto oder Scan der Unterschrift auf weißem Papier. Der weiße Hintergrund wird entfernt.",sPick:"Vom Gerät hochladen",sub:"Brief nach DIN 5008",edit:"Brief",prev:"Vorschau",print:"Drucken",pdf:"PDF herunterladen",pdfBusy:"PDF wird erstellt …",pdfOk:"PDF gespeichert",pdfFail:"PDF konnte nicht gespeichert werden. Erneut versuchen oder die Datei in Chrome/Firefox öffnen.",letters:"Meine Briefe",new:"Neu",dup:"Kopie",del:"Löschen",delSure:"Wirklich löschen?",yes:"Ja",no:"Nein",
+de:{sec_ref:"",h_ref:"Optional: Aktenzeichen und Datum des Schreibens, auf das Sie antworten, sowie eine Nummer mit eigener Bezeichnung. Leere Felder entfallen.",aPick:"Vorgegebene Anrede wählen …",h_an:"Das Komma am Ende wird automatisch gesetzt. Das erste Wort des Textes wird kleingeschrieben (außer Sie, Ihr …). In den Druckeinstellungen abschaltbar.",sSize:"Größe der Unterschrift",sX:"Links — rechts",sY:"Hoch — runter",sReset:"Größe und Position zurücksetzen",lowLbl:"Text nach der Anrede klein beginnen",gPick:"Vorgegebene Formel wählen …",gHint:"Formel aus der Liste wählen oder unten selbst schreiben.",sec_abs:"",sec_emp:"",sec_vm:"",sec_dat:"",sec_bet:"",sec_an:"",sec_txt:"",sec_gr:"",sec_sig:"",sec_anl:"",sec_name:"",sScanH:"Foto oder Scan der Unterschrift auf weißem Papier. Der weiße Hintergrund wird entfernt.",sPick:"Vom Gerät hochladen",sub:"Brief nach DIN 5008",edit:"Brief",prev:"Vorschau",print:"Drucken",pdf:"PDF herunterladen",pdfBusy:"PDF wird erstellt …",pdfOk:"PDF gespeichert",pdfFail:"PDF konnte nicht gespeichert werden. Erneut versuchen oder die Datei in Chrome/Firefox öffnen.",letters:"Meine Briefe",new:"Neu",dup:"Kopie",del:"Löschen",delSure:"Wirklich löschen?",yes:"Ja",no:"Nein",
 h_abs:"Ihre Daten. Sie erscheinen über der Anschrift und im Block rechts.",h_emp:"Anschrift des Empfängers in einzelnen Feldern. Leere Felder entfallen.",
 h_vm:"Optional, z. B. „Einschreiben“ oder „Persönlich“.",h_dat:"Ort und Datum. Standard ist das heutige Datum.",h_bet:"Kurz und konkret. Das Wort „Betreff“ entfällt.",
-h_txt:"Eine Leerzeile beginnt einen neuen Absatz. **fett**, *kursiv*. Eine Zeile mit --- beginnt eine neue Seite.",
+h_txt:"Eine Leerzeile beginnt einen neuen Absatz. **fett**, *kursiv*. Eine Zeile mit --- beginnt eine neue Seite. Eine Zeile mit „- “ oder „1. “ wird zum Listenpunkt.",
 h_sig:"Unterschrift zeichnen, tippen oder als Scan hochladen.",sDraw:"Zeichnen",sType:"Tippen",sScan:"Vom Gerät",sClr:"Unterschrift entfernen",sPh:"Name für die Unterschrift",sNamePh:"Leer = Name des Absenders",
 h_anl:"Optional: ein Anhang pro Zeile.",setT:"Druckeinstellungen",
 tipT:"Damit die Schrift beim Drucken nicht zu klein wird. ",tipB:"Im Druckdialog: Papier A4, Skalierung 100 % („Tatsächliche Größe“), Ränder „Keine“, Kopf- und Fußzeilen aus. „An Seite anpassen“ verkleinert den Brief.",
@@ -347,10 +368,10 @@ fFont:"Schrift",fSize:"Schriftgröße in pt",fPn:"Seitenzahlen",pn0:"Keine",pn1:
 test:"Testdruck",hTest:"Druckt den Fensterrahmen auf ein leeres Blatt. Mit dem Umschlag abgleichen und den Versatz anpassen.",io:"Export und Import",local:"Die Daten bleiben nur in diesem Browser.",
 ioH:"Text kopieren oder Datei laden. Zum Importieren Text einfügen oder Datei wählen und „Importieren“ drücken.",copy:"Kopieren",dl:"Datei laden",imp:"Importieren",close:"Schließen",copied:"Kopiert",imported:"Importierte Briefe: ",bad:"Die Daten konnten nicht gelesen werden.",
 framed:"In diesem Fenster ist Drucken nicht möglich. „PDF herunterladen“ wählen und die Datei drucken, oder die Seitendatei in Chrome/Firefox öffnen.",untitled:"Ohne Titel",pages:"Seiten: ",newName:"Neuer Brief"},
-en:{aPick:"Choose a ready-made salutation …",h_an:"The comma at the end is added automatically. The first word of the text after the salutation is lowercased (except Sie, Ihr …). Can be turned off in the print settings.",sSize:"Signature size",sX:"Left — right",sY:"Up — down",sReset:"Reset size and position",lowLbl:"Start the text after the salutation in lowercase",gPick:"Choose a ready-made phrase …",gHint:"Pick a phrase from the list or write your own in the field below.",sec_abs:"Sender",sec_emp:"Recipient",sec_vm:"Note on the envelope",sec_dat:"Date",sec_bet:"Subject line",sec_an:"Salutation",sec_txt:"Letter text",sec_gr:"Complimentary close",sec_sig:"Signature",sec_anl:"Enclosures",sec_name:"Name under the signature",sScanH:"A photo or scan of your signature on white paper. The white background is removed automatically.",sPick:"Upload from device",sub:"Letter per DIN 5008",edit:"Letter",prev:"Preview",print:"Print",pdf:"Download PDF",pdfBusy:"Preparing PDF …",pdfOk:"PDF saved",pdfFail:"Could not save the PDF. Try again or open the page file in Chrome/Firefox.",letters:"My letters",new:"New",dup:"Copy",del:"Delete",delSure:"Really delete?",yes:"Yes",no:"No",
+en:{sec_ref:"Reference numbers",h_ref:"Optional. The reference and date of the letter you are answering, plus one number with your own label. Empty fields are not printed.",aPick:"Choose a ready-made salutation …",h_an:"The comma at the end is added automatically. The first word of the text after the salutation is lowercased (except Sie, Ihr …). Can be turned off in the print settings.",sSize:"Signature size",sX:"Left — right",sY:"Up — down",sReset:"Reset size and position",lowLbl:"Start the text after the salutation in lowercase",gPick:"Choose a ready-made phrase …",gHint:"Pick a phrase from the list or write your own in the field below.",sec_abs:"Sender",sec_emp:"Recipient",sec_vm:"Note on the envelope",sec_dat:"Date",sec_bet:"Subject line",sec_an:"Salutation",sec_txt:"Letter text",sec_gr:"Complimentary close",sec_sig:"Signature",sec_anl:"Enclosures",sec_name:"Name under the signature",sScanH:"A photo or scan of your signature on white paper. The white background is removed automatically.",sPick:"Upload from device",sub:"Letter per DIN 5008",edit:"Letter",prev:"Preview",print:"Print",pdf:"Download PDF",pdfBusy:"Preparing PDF …",pdfOk:"PDF saved",pdfFail:"Could not save the PDF. Try again or open the page file in Chrome/Firefox.",letters:"My letters",new:"New",dup:"Copy",del:"Delete",delSure:"Really delete?",yes:"Yes",no:"No",
 h_abs:"Your details. They appear in the line above the address and in the block on the right.",h_emp:"The recipient's address in separate fields. Empty fields are skipped.",
 h_vm:"Optional, e.g. “Einschreiben” or “Persönlich”.",h_dat:"Place and date. Today's date is set by default.",h_bet:"Short and to the point. There is no need to write the word “Betreff”.",
-h_txt:"A blank line starts a new paragraph. **bold**, *italic*. A line with three hyphens --- starts a new page.",
+h_txt:"A blank line starts a new paragraph. **bold**, *italic*. A line with three hyphens --- starts a new page. A line starting with “- ” or “1. ” becomes a list item.",
 h_sig:"Draw your signature with a finger or mouse, type it, or upload a scan.",sDraw:"Draw",sType:"Type",sScan:"From device",sClr:"Remove signature",sPh:"Name for the signature",sNamePh:"If empty, the sender's name is used",
 h_anl:"Optional: one enclosure per line.",setT:"Print settings",
 tipT:"So the text doesn't come out too small when printing. ",tipB:"In the print dialog choose A4 paper, scale 100% (“Actual size”), margins “None”, and turn headers and footers off. “Fit to page” shrinks the letter.",
@@ -389,8 +410,16 @@ function setP(o,p,v){var a=p.split(".");var last=a.pop();var t2=a.reduce(functio
 
 function blank(from){
   return {id:uid(),sender:from?JSON.parse(JSON.stringify(from.sender)):{name:"",street:"",zip:"",phone:"",email:""},
-    vermerk:"",rname:"",rline2:"",rstreet:"",rzip:"",rcountry:"",place:from?from.place:"",date:todayISO(),subject:"",anrede:"Sehr geehrte Damen und Herren,",body:"",
+    vermerk:"",rname:"",rline2:"",rstreet:"",rzip:"",rcountry:"",refZeichen:"",refVom:"",refLabel:"",refValue:"",place:from?from.place:"",date:todayISO(),subject:"",anrede:"Sehr geehrte Damen und Herren,",body:"",
     closing:"Mit freundlichen Grüßen",sigName:from?from.sigName:"",sigData:from?from.sigData:"",sigH:from?from.sigH:14,sigX:from?from.sigX:0,sigY:from?from.sigY:0,anlagen:""};
+}
+function refLines(L){
+  function v(k){return (L[k]||"").trim()}
+  var out=[],lb=v("refLabel").replace(/[:\s]+$/,"");
+  if(v("refZeichen"))out.push("Ihr Zeichen: "+v("refZeichen"));
+  if(v("refVom"))out.push("Ihre Nachricht vom: "+v("refVom"));
+  if(v("refValue"))out.push((lb?lb+": ":"")+v("refValue"));
+  return out;
 }
 function recText(L){return [L.rname,L.rline2,L.rstreet,L.rzip,L.rcountry].map(function(x){return (x||"").trim()}).filter(Boolean).join("\n")}
 function norm(L){
@@ -419,11 +448,14 @@ function tokenize(text){
   flush();return out;
 }
 function isWs(tok){return /^\s+$/.test(tok.s)}
-function pHtml(tk,a,b){
-  var out="",run="",cb=false,ci=false;
+function pHtml(it,a,b){
+  var tk=it.tokens,cls=[],out="",run="",cb=false,ci=false;
   function flush(){if(run==="")return;var s=esc(run);if(cb)s="<b>"+s+"</b>";if(ci)s="<i>"+s+"</i>";out+=s;run=""}
   for(var n=a;n<b;n++){var x=tk[n];if(x.b!==cb||x.i!==ci){flush();cb=x.b;ci=x.i}run+=x.s}
-  flush();return "<p>"+out+"</p>";
+  flush();
+  if(it.li){cls.push("li");if(a===0)out='<span class="mkr">'+esc(it.li)+'</span>'+out}
+  if(it.tight&&b===tk.length)cls.push("tight");
+  return "<p"+(cls.length?' class="'+cls.join(" ")+'"':"")+">"+out+"</p>";
 }
 
 /* ---------- pagination ---------- */
@@ -433,7 +465,7 @@ function closingHtml(L){
   var sig=L.sigData?'<div class="sig" style="height:'+h+'mm"><img src="'+L.sigData+'" alt="" style="height:'+h+'mm;transform:translate('+x+'mm,'+y+'mm)"></div>':"";
   var anl=(L.anlagen||"").trim();
   return '<div class="closing"><div>'+esc(L.closing)+'</div>'+sig+'<div>'+esc(name)+'</div>'+
-    (anl?'<div class="anl"><b>Anlagen</b>\n'+esc(anl)+'</div>':"")+'</div>';
+    (anl?'<div class="anl"><b>'+(/\n\s*\S/.test(anl)?"Anlagen":"Anlage")+'</b>\n'+esc(anl)+'</div>':"")+'</div>';
 }
 function anrede(L){var a=(L.anrede||"").trim().replace(/[,.;:\s]+$/,"");return a?a+",":""}
 function lowerFirst(tk){
@@ -453,18 +485,23 @@ function buildItems(L){
   var an=anrede(L);
   if(an)items.push({html:'<p>'+esc(an)+'</p>'});
   var lines=(L.body||"").replace(/\r/g,"").split("\n"),paras=[],c=[];
-  function end(){if(c.length){paras.push({tokens:tokenize(c.join("\n"))});c=[]}}
+  var li="",liRe=/^\s*(?:([-•–])|(\d{1,2}[.)]))\s+(?!(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![a-zäöüß]))(\S.*)$/;
+  function end(tight){if(c.length){paras.push({tokens:tokenize(c.join("\n")),li:li,tight:!!tight});c=[]}li=""}
   lines.forEach(function(ln){
     if(ln.trim()==="---"){end();paras.push({brk:true})}
     else if(ln.trim()===""){end()}
-    else c.push(ln);
+    else{
+      var m=liRe.exec(ln);
+      if(m){end(true);li=m[1]?"•":m[2];c.push(m[3])}
+      else{if(li)end(true);c.push(ln)}
+    }
   });
   end();
-  if(an&&S.set.lower){for(var q=0;q<paras.length;q++){if(paras[q].tokens){lowerFirst(paras[q].tokens);break}}}
+  if(an&&S.set.lower){for(var q=0;q<paras.length;q++){if(paras[q].tokens){if(!paras[q].li)lowerFirst(paras[q].tokens);break}}}
   var cl=closingHtml(L),last=paras.length?paras[paras.length-1]:null;
   if(last&&!last.brk){
     paras.pop();
-    var gh=pHtml(last.tokens,0,last.tokens.length)+cl;
+    var gh=pHtml(last,0,last.tokens.length)+cl;
     paras.forEach(function(p){items.push(p)});
     if(heightOf(gh)<=0.5*A2*MM)items.push({html:gh});
     else{items.push(last);items.push({html:cl})}
@@ -494,13 +531,13 @@ function paginate(items){
       while(a<tk.length){
         while(a<tk.length&&isWs(tk[a]))a++;
         if(a>=tk.length)break;
-        if(place(pHtml(tk,a,tk.length)))break;
+        if(place(pHtml(it,a,tk.length)))break;
         var cuts=[];for(var c=a+1;c<tk.length;c++)if(isWs(tk[c]))cuts.push(c);
         var lo=0,hi=cuts.length-1,best=-1;
-        while(lo<=hi){var mid=(lo+hi)>>1;if(tryAdd(pHtml(tk,a,cuts[mid]),false)){best=mid;lo=mid+1}else hi=mid-1}
-        if(best>=0){place(pHtml(tk,a,cuts[best]));a=cuts[best];newPage()}
+        while(lo<=hi){var mid=(lo+hi)>>1;if(tryAdd(pHtml(it,a,cuts[mid]),false)){best=mid;lo=mid+1}else hi=mid-1}
+        if(best>=0){place(pHtml(it,a,cuts[best]));a=cuts[best];newPage()}
         else if(cur.length){newPage()}
-        else{force(pHtml(tk,a,tk.length));break}
+        else{force(pHtml(it,a,tk.length));break}
       }
     }else{
       if(!place(it.html)){
@@ -520,14 +557,24 @@ function marksHtml(){
   if(!S.set.marks)return "";
   return '<i class="mk" style="top:105mm;width:5mm"></i><i class="mk" style="top:148.5mm;width:8mm"></i><i class="mk" style="top:210mm;width:5mm"></i>';
 }
+/* sender + references must end above the date line (50..87.6 mm): use the largest type that fits */
+function infoHtml(L){
+  var s=L.sender,rf=refLines(L),out="";
+  var inner=[s.name,s.street,s.zip,s.phone?"Tel. "+s.phone:"",s.email].filter(Boolean).map(esc).join("\n")+
+    (rf.length?'<div class="refs">'+rf.map(esc).join("\n")+'</div>':"");
+  [[10,1.4],[10,1.25],[9,1.25],[8,1.2],[7,1.15]].some(function(f){
+    out='<div class="infob" style="font-size:'+f[0]+'pt;line-height:'+f[1]+'">'+inner+'</div>';
+    return heightOf(out)<=37.6*MM;
+  });
+  return out;
+}
 function pageHtml(L,content,i,n){
   var s=L.sender,h='<div class="page"><div class="pin" style="'+offsetStyle()+'">'+marksHtml();
   if(i===0){
-    if(S.set.rueck){var rl=[s.name,s.street,s.zip].filter(Boolean).join(" · ");h+='<div class="rueck">'+esc(rl)+'</div>'}
-    h+='<div class="vermerk">'+esc(L.vermerk)+'</div>';
+    var rl=[s.name,s.street,s.zip].filter(Boolean).join(" · "),vm=(L.vermerk||"").trim();
+    h+='<div class="anz">'+(S.set.rueck&&rl?'<div class="rueck">'+esc(rl)+'</div>':"")+(vm?'<div class="vermerk">'+esc(vm)+'</div>':"")+'</div>';
     h+='<div class="recip">'+esc(recText(L))+'</div>';
-    var info=[s.name,s.street,s.zip,s.phone?"Tel. "+s.phone:"",s.email].filter(Boolean).map(esc).join("\n");
-    h+='<div class="infob">'+info+'</div>';
+    h+=infoHtml(L);
     var dt=(L.place?esc(L.place)+", ":"")+esc(fmtDate(L.date));
     h+='<div class="datum">'+dt+'</div>';
   }
@@ -661,10 +708,17 @@ function wrapSel(ta,mk){
   ta.setSelectionRange(s+mk.length,e+mk.length);ta.focus();
   ta.dispatchEvent(new Event("input",{bubbles:true}));
 }
+function listSel(ta,num){
+  var v=ta.value,s=v.lastIndexOf("\n",ta.selectionStart-1)+1,e=v.indexOf("\n",ta.selectionEnd);if(e<0)e=v.length;
+  var n=0,out=v.slice(s,e).split("\n").map(function(x,i,a){return x.trim()||a.length===1?(num?(++n)+". ":"- ")+x.replace(/^\s*([-•–]|\d{1,2}[.)])\s+/,""):x}).join("\n");
+  ta.value=v.slice(0,s)+out+v.slice(e);
+  ta.setSelectionRange(out.indexOf("\n")<0?s+out.length:s,s+out.length);ta.focus();
+  ta.dispatchEvent(new Event("input",{bubbles:true}));
+}
 function doPrint(test){
   if(framed){toast(t("framed"));return}
-  var L=cur(),old=document.title;
-  document.title=((L.date||"")+" "+((L.subject||"Brief").trim())).replace(/[\\\/:*?"<>|]/g,"").slice(0,80);
+  var old=document.title;
+  document.title=docName();
   document.body.classList.toggle("testmode",!!test);
   window.addEventListener("afterprint",function(){document.title=old;document.body.classList.remove("testmode")},{once:true});
   setTimeout(function(){window.print()},60);
@@ -676,25 +730,96 @@ function loadScript(src,test){
     var e=document.createElement("script");e.src=src;e.onload=function(){res()};e.onerror=function(){rej(new Error("load "+src))};document.head.appendChild(e);
   });
 }
-function pdfName(){var L=cur();return (((L.date||"")+" "+((L.subject||"Brief").trim())).replace(/[\\\/:*?"<>|]/g,"").trim().slice(0,80)||"Brief")+".pdf"}
+function docName(){
+  var L=cur(),n=((L.date||"")+" "+((L.subject||"").trim()||"Brief")).replace(/[\\\/:*?"<>|]/g,"").replace(/\s+/g," ").trim();
+  if(n.length>120)n=n.slice(0,121).replace(/\s+\S*$/,"").slice(0,120);
+  return n.replace(/[\s.,;–-]+$/,"");
+}
+
+/* ---------- PDF with real text ---------- */
+var FSTY={normal:"Regular",bold:"Bold",italic:"Italic",bolditalic:"BoldItalic"},fontCache={};
+function loadFont(file){
+  if(!fontCache[file]){
+    fontCache[file]=fetch("fonts/"+file).then(function(r){if(!r.ok)throw new Error("font "+file);return r.blob()}).then(function(b){
+      return new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(){res(rd.result.split(",")[1])};rd.onerror=rej;rd.readAsDataURL(b)});
+    });
+    fontCache[file].catch(function(){delete fontCache[file]});
+  }
+  return fontCache[file];
+}
+async function addFonts(pdf,fam,text){
+  await Promise.all(Object.keys(FSTY).map(async function(st){
+    var file=fam+"-"+FSTY[st]+".ttf",data=await loadFont(file);
+    pdf.addFileToVFS(file,data);pdf.addFont(file,fam,st);
+  }));
+  pdf.setFont(fam,"normal");
+  var md=pdf.getFont().metadata;
+  Array.from(text).forEach(function(ch){if(!/\s/.test(ch)&&!md.characterToGlyph(ch.codePointAt(0)))throw new Error("glyph "+ch)});
+}
+/* Copies every line of text from the laid-out page to the same place in the PDF. */
+function drawPage(pdf,page,fam){
+  var o=page.getBoundingClientRect(),g=document.createElement("canvas").getContext("2d"),rg=document.createRange();
+  function mm(px){return px/MM}
+  page.querySelectorAll(".mk").forEach(function(m){var b=m.getBoundingClientRect();pdf.setDrawColor(85);pdf.setLineWidth(.3);pdf.line(mm(b.left-o.left),mm(b.top-o.top)+.15,mm(b.right-o.left),mm(b.top-o.top)+.15)});
+  page.querySelectorAll("img").forEach(function(im){var b=im.getBoundingClientRect();if(b.width&&b.height)pdf.addImage(im,"PNG",mm(b.left-o.left),mm(b.top-o.top),mm(b.width),mm(b.height),undefined,"FAST")});
+  var w=document.createTreeWalker(page,NodeFilter.SHOW_TEXT),nd;
+  while(nd=w.nextNode()){
+    var el=nd.parentElement,cs=getComputedStyle(el),px=parseFloat(cs.fontSize),st=(+cs.fontWeight>=600?"bold":"")+(cs.fontStyle==="italic"?"italic":"")||"normal";
+    var clip=el.closest(".rueck,.vermerk,.recip"),cb=clip&&clip.getBoundingClientRect(),dots=clip&&clip.classList.contains("rueck")&&clip.scrollWidth>clip.clientWidth;
+    g.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+    var asc=g.measureText("x").fontBoundingBoxAscent,runs=[],run=null,k=0;
+    Array.from(nd.data).forEach(function(ch){
+      rg.setStart(nd,k);k+=ch.length;rg.setEnd(nd,k);
+      if(/[\n\t]/.test(ch)){run=null;return}
+      var b=rg.getClientRects()[0];if(!b||!b.width)return;
+      if(cb&&(b.top+b.height/2>cb.bottom||b.right>cb.right-(dots?px:0)+.5))return;
+      if(!run||Math.abs(b.top-run.top)>2){run={s:"",x:b.left,top:b.top};runs.push(run)}
+      run.s+=ch;if(/\S/.test(ch)){run.end=b.right;run.len=run.s.length}
+    });
+    if(dots&&runs.length)runs[0].dots=true;
+    pdf.setFont(fam,st);pdf.setFontSize(px*.75);
+    var col=/(\d+),\s*(\d+),\s*(\d+)/.exec(cs.color)||[0,0,0,0];pdf.setTextColor(+col[1],+col[2],+col[3]);
+    runs.forEach(function(q){
+      if(!q.len)return;
+      var tx=q.s.slice(0,q.len),wd=mm(q.end-q.x),x=mm(q.x-o.left),y=mm(q.top-o.top+asc);
+      var sp=tx.length>1?(wd-pdf.getTextWidth(tx))/(tx.length-1):0;
+      pdf.text(tx+(q.dots?"…":""),x,y,{charSpace:sp});
+      if(clip&&clip.classList.contains("rueck")){pdf.setDrawColor(0);pdf.setLineWidth(.15);pdf.line(x,y+.4,x+wd+(q.dots?mm(px):0),y+.4)}
+    });
+  }
+}
+function pdfName(){return docName()+".pdf"}
 async function savePdf(){
   var btn=$("btnPdf");btn.disabled=true;toast(t("pdfBusy"));
   var stage=null;
   try{
-    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",function(){return window.html2canvas});
     await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",function(){return window.jspdf});
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     paint();
     stage=document.createElement("div");
     stage.style.cssText="position:absolute;left:-10000px;top:0;width:210mm;background:#fff";
     document.body.appendChild(stage);
-    var src=$("pages").querySelectorAll(".page"),pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true});
-    for(var i=0;i<src.length;i++){
-      var c=src[i].cloneNode(true);c.style.margin="0";c.style.boxShadow="none";c.style.height="297mm";stage.appendChild(c);
-      var cv2=await window.html2canvas(c,{scale:3,backgroundColor:"#ffffff",useCORS:true,logging:false});
-      if(i>0)pdf.addPage("a4","p");
-      pdf.addImage(cv2.toDataURL("image/jpeg",0.95),"JPEG",0,0,210,297,undefined,"FAST");
-      stage.removeChild(c);
+    var src=$("pages").querySelectorAll(".page"),fam=FONTS[S.set.font]?S.set.font:"Arimo",pdf;
+    function newPdf(){var d=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true});d.setProperties({title:docName()});return d}
+    async function each(draw){
+      for(var i=0;i<src.length;i++){
+        var c=src[i].cloneNode(true);c.style.margin="0";c.style.boxShadow="none";c.style.height="297mm";stage.appendChild(c);
+        await Promise.all(Array.from(c.querySelectorAll("img")).map(function(im){return im.decode().catch(function(){})}));
+        if(i>0)pdf.addPage("a4","p");
+        await draw(c);stage.removeChild(c);
+      }
+    }
+    try{
+      pdf=newPdf();await addFonts(pdf,fam,$("pages").textContent);
+      await each(function(c){drawPage(pdf,c,fam)});
+    }catch(e){
+      /* no font files (single-file copy) or a character they lack: save the pages as pictures */
+      stage.innerHTML="";pdf=newPdf();
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",function(){return window.html2canvas});
+      await each(async function(c){
+        var cv2=await window.html2canvas(c,{scale:3,backgroundColor:"#ffffff",useCORS:true,logging:false});
+        pdf.addImage(cv2.toDataURL("image/jpeg",0.95),"JPEG",0,0,210,297,undefined,"FAST");
+      });
     }
     var blob=pdf.output("blob"),name=pdfName(),done=false;
     try{
@@ -757,6 +882,8 @@ function init(){
   });
   $("tbB").addEventListener("click",function(){wrapSel($("f_bd"),"**")});
   $("tbI").addEventListener("click",function(){wrapSel($("f_bd"),"*")});
+  $("tbU").addEventListener("click",function(){listSel($("f_bd"),false)});
+  $("tbN").addEventListener("click",function(){listSel($("f_bd"),true)});
   $("f_bd").addEventListener("keydown",function(e){
     if((e.ctrlKey||e.metaKey)&&(e.key==="b"||e.key==="B")){e.preventDefault();wrapSel(this,"**")}
     else if((e.ctrlKey||e.metaKey)&&(e.key==="i"||e.key==="I")){e.preventDefault();wrapSel(this,"*")}
